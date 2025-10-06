@@ -1,0 +1,176 @@
+.page-container {
+  padding: 1rem;
+  /* same as grid-container */
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  /* padding: 1rem; */
+}
+
+.bookmark-heading {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-align: left;
+  color: #2c3e50;
+  padding-left: 0.5rem;
+  border-left: 5px solid #3498db;
+}
+
+.no-jobs-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5rem;
+  color: #666;
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.emoji {
+  font-size: 3.5rem;
+  animation: bounce 1.5s infinite;
+  margin-bottom: 1rem;
+}
+
+.no-jobs-text {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.no-jobs-subtext {
+  font-size: 1rem;
+  color: #888;
+}
+
+/* Simple fade-in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle bounce animation */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+.job-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: box-shadow 0.2s ease;
+  position: relative;
+}
+
+.job-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 60px;
+  gap: 8px;
+  /* Ensures consistent space for the title */
+}
+
+.job-title {
+  font-weight: 600;
+  font-size: 18px;
+  flex: 1;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin-top: 16px;
+  font-size: 15px;
+  color: #555;
+}
+
+.company,
+.date {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  gap: 6px;
+}
+
+.card-footer {
+  margin-top: 12px;
+  text-align: left;
+  /* 👈 Left-align the button */
+}
+
+.apply-btn {
+  font-size: 12px;
+  font-weight: bolder;
+  padding: 2px 8px;
+  line-height: 1.4;
+  min-height: 30px;
+  text-transform: none;
+  /* Optional: avoids ALL CAPS on button */
+}
+
+.delete-btn {
+
+  background-color: #f44336;
+  /* Red background */
+  color: #fff;
+  /* White icon */
+  border: none;
+  border-radius: 6px;
+  /* Rounded square */
+  padding: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+  /* Slightly stronger on hover */
+  /* Darker red on hover */
+}

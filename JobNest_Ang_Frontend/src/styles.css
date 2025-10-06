@@ -1,0 +1,29 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { 
+    height: 100%; 
+    width: 100%;
+}
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.hero-banner {
+  background-image: url('assets/images/people.jpg');
+  background-size: contain;              /* Scales image to cover entire container */
+  background-position: left;  /* Keeps image centered */
+  background-repeat: no-repeat;
+  min-height: 60vh;    
+  position: relative;   
+  background-color: #f8f9fa;             /* Adjust as needed */
+  
+}
+
+/* Optional: make height more flexible on small screens */
+@media (max-width: 768px) {
+  .hero-banner {
+    min-height: 40vh;
+    background-position: top center;
+  }
+}
+
+

@@ -1,0 +1,46 @@
+:root {
+  --primary-color: #0066ff;
+  --secondary-color: #003366;
+  --text-color: #111;
+  --bg-light: #f9f9f9;
+  --bg-dark: #121212;
+  --gradient: linear-gradient(to right, #4facfe, #00f2fe);
+  --font-family: 'Inter', sans-serif;
+}
+
+/* Light Theme */
+.light-theme {
+  background-color: var(--bg-light);
+  color: var(--text-color);
+}
+
+/* Dark Theme */
+.dark-theme {
+  background-color: var(--bg-dark);
+  color: #eee;
+}
+
+/* Common Card Styling */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+.btn {
+  border-radius: 30px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--gradient);
+  border: none;
+  color: white;
+}

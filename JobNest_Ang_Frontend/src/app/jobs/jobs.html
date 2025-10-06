@@ -1,0 +1,160 @@
+<!-- <div class="jobs-container"> -->
+<!-- Job List -->
+<!-- <div class="job-list">
+    <div 
+      class="job-card" 
+      *ngFor="let job of jobs()" 
+      (click)="selectJob(job.id)"
+      [class.active]="selectedJobId() === job.id"
+    >
+      <div class="job-header">
+        <h5>{{ job.name }}</h5>
+        <button mat-icon-button (click)="product.status = !product.status" style="float: right;">
+  <mat-icon [ngClass]="product.status ? 'bookmark' : 'bookmarked'">favorite</mat-icon>
+</button>
+      </div> -->
+
+<!-- <div class="job-header">
+        <h5>{{ job.name }}</h5> -->
+
+<!-- Toggle SVG bookmark icon -->
+<!-- <svg 
+          (click)="toggleBookmark(job.id); $event.stopPropagation()"
+          class="bookmark-icon"
+          xmlns="http://www.w3.org/2000/svg" 
+          width="24" 
+          height="24" 
+          viewBox="0 0 24 24"
+          [attr.fill]="isBookmarked(job.id) ? '#333' : 'none'"
+          stroke="#333"
+          stroke-width="2"
+          stroke-linejoin="round"
+          style="cursor: pointer;"
+        >
+          <path d="M6 4c0-1.1.9-2 2-2h8a2 2 0 012 2v18l-7-3-7 3V4z"/>
+        </svg> -->
+<!-- </div> -->
+
+
+
+
+<!-- <p class="company">{{ job.company?.name }}</p>
+      <p class="location">{{ job.locations?.[0]?.name }}</p>
+      <p class="category">{{ job.categories?.[0]?.name }}</p>
+      <p class="level">{{ job.levels?.[0]?.name }}</p>
+      <p class="date">Posted: {{ job.publication_date | date:'mediumDate' }}</p>
+    </div>
+  </div> -->
+
+<!-- Job Detail Panel -->
+<!-- <div class="job-detail" *ngIf="selectedJob">
+    <h3>{{ selectedJob.name }}</h3>
+    <p><strong>Company:</strong> {{ selectedJob.company?.name }}</p>
+    <p><strong>Location:</strong> {{ selectedJob.locations?.[0]?.name }}</p>
+    <p><strong>Category:</strong> {{ selectedJob.categories?.[0]?.name }}</p>
+    <p><strong>Level:</strong> {{ selectedJob.levels?.[0]?.name }}</p>
+    <p><strong>Posted:</strong> {{ selectedJob.publication_date | date:'longDate' }}</p>
+
+    <a class="apply-btn" [href]="selectedJob.refs?.landing_page" target="_blank">Apply Now</a>
+  </div>
+</div> -->
+<div class="search-container">
+  <!-- Search Keyword -->
+  <div class="search-input-wrapper">
+    <mat-icon>search</mat-icon>
+    <input type="text" [(ngModel)]="searchQuery" placeholder="Search job title or keyword" (input)="onSearchChange()" />
+  </div>
+
+  <!-- Experience -->
+  <div class="search-input-wrapper">
+    <select [(ngModel)]="selectedLevel" (change)="onSearchChange()" required>
+      <option value="">Select experience</option>
+      <option *ngFor="let level of uniqueLevels" [value]="level">{{ level }}</option>
+    </select>
+
+  </div>
+
+  <!-- Category -->
+  <div class="search-input-wrapper">
+    <select [(ngModel)]="selectedCategory" (change)="onSearchChange()" required>
+      <option value="">Select category</option>
+      <option *ngFor="let category of uniqueCategories" [value]="category">{{ category }}</option>
+    </select>
+  </div>
+
+  <!-- Location -->
+  <div class="search-input-wrapper">
+    <mat-icon>location_on</mat-icon>
+    <input type="text" [(ngModel)]="locationQuery" placeholder="Enter location" (input)="onSearchChange()" />
+  </div>
+
+  <!-- Search Button -->
+  <button class="apply-btn" (click)="onSearchChange()">Search</button>
+</div>
+
+
+<!-- 👇 Show when filters or search query is provided -->
+<div class="jobs-container">
+  <div *ngIf="filteredJobs.length === 0 && hasSearchInput()" class="no-results">
+    <mat-icon>sentiment_dissatisfied</mat-icon>
+    <p>No jobs found matching your criteria.</p>
+  </div>
+  <!-- Job List -->
+  <div class="job-list">
+     <div *ngIf="isLoading" class="loader-wrapper">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+    <div *ngIf="!isLoading">
+    <div class="job-card" *ngFor="let job of filteredJobs" (click)="selectJob(job.id)"
+      [class.active]="selectedJobId() === job.id">
+      <div class="job-header">
+        <h5 style="font-weight: 600;">{{ job.name }}</h5>
+        <button mat-icon-button (click)="toggleBookmark(job.id); $event.stopPropagation()" aria-label="Bookmark">
+          <mat-icon color="primary">
+            {{ isBookmarked(job.id) ? 'bookmark' : 'bookmark_border' }}
+          </mat-icon>
+        </button>
+      </div>
+
+      <p class="company">
+        <mat-icon inline style="vertical-align: middle; color: #555">business</mat-icon>
+        {{ job.company?.name || 'N/A' }}
+      </p>
+
+      <p class="location">
+        <mat-icon inline style="vertical-align: middle; color: #555;">location_on</mat-icon>
+        {{ job.locations?.[0]?.name || 'Remote / Unknown' }}
+      </p>
+
+      <div *ngIf="job.categories?.length || job.levels?.length" class="chip-row">
+        <mat-chip *ngIf="job.categories?.length" color="accent" selected>{{ job.categories[0].name }}</mat-chip>
+        <mat-chip *ngIf="job.levels?.length" color="primary" selected>{{ job.levels[0].name }}</mat-chip>
+
+        </div>
+
+        <p class="date">Posted: {{ job.publication_date | date:'mediumDate' }}</p>
+      </div>
+    </div>
+    <div class="paginator-fixed">
+      <mat-paginator [length]="totalJobs" [pageSize]="itemsPerPage" [pageIndex]="pageIndex" showFirstLastButtons
+        (page)="onPageChange($event)">
+      </mat-paginator>
+    </div>
+  </div>
+
+
+  <!-- Job Detail -->
+  <div *ngIf="isLoading" class="loader-wrapper" style="margin-left: 30%;">
+      <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  <div class="job-detail" *ngIf="selectedJob && !isLoading">
+    <h3>{{ selectedJob.name }}</h3>
+    <p><strong>Company:</strong> {{ selectedJob.company?.name || 'N/A' }}</p>
+    <p><strong>Location:</strong> {{ selectedJob.locations?.[0]?.name || 'Remote / Unknown' }}</p>
+    <p><strong>Category:</strong> {{ selectedJob.categories?.[0]?.name || 'N/A' }}</p>
+    <p><strong>Level:</strong> {{ selectedJob.levels?.[0]?.name || 'N/A' }}</p>
+    <p><strong>Posted:</strong> {{ selectedJob.publication_date | date:'longDate' }}</p>
+    <div class="description" [innerHTML]="sanitize(selectedJob.contents)"></div>
+    <a class="apply-btn" [href]="selectedJob.refs?.landing_page" target="_blank" rel="noopener noreferrer">Apply Now</a>
+  </div>
+</div>

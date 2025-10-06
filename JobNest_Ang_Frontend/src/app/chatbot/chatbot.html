@@ -1,0 +1,68 @@
+<!-- Chat Icon Button -->
+<div class="chat-icon" (click)="toggleChat()">
+  <i class="fas fa-comments"></i>
+</div>
+
+<!-- Chat Window -->
+<div class="chat-window" *ngIf="chatOpen">
+  <div class="chat-header">
+    <strong>JobNest Assistant</strong>
+    <button (click)="toggleChat()">×</button>
+  </div>
+
+  <div class="chat-body">
+    <div class="chat-message bot">
+      How can I help you with the resume?
+    </div>
+
+    <div *ngIf="resumeUploaded" class="chat-message user file">
+      <i class="fas fa-file-pdf"></i> {{ uploadedFileName }}
+    </div>
+
+    <div *ngIf="recommendedJobs.length" class="chat-message bot">
+      <div *ngFor="let job of recommendedJobs" class="job-card">
+        <div class="job-avatar"><i class="fas fa-briefcase"></i></div>
+        <div class="job-info">
+          <strong>{{ job.name }}</strong><br />
+          <small>
+            {{ job.company?.name || 'Unknown' }} –
+            {{ job.locations?.[0]?.name || 'N/A' }}
+          </small><br />
+          <a
+            [href]="job.refs?.landing_page || '#'"
+            target="_blank"
+            class="btn btn-sm btn-primary mt-1"
+          >
+            Apply
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="resumeUploaded && !loading && !recommendedJobs.length"
+      class="chat-message bot"
+    >
+      Sorry, we couldn't find any matching jobs based on your resume.
+    </div>
+
+    <div
+      *ngIf="resumeUploaded && !loading && !recommendedJobs.length && resumeInsights"
+      class="chat-message bot"
+    >
+      <p><strong>Here’s what I found in your resume analysis:</strong></p>
+      <pre style="white-space: pre-wrap;">{{ resumeInsights }}</pre>
+    </div>
+
+    <div class="chat-message upload" *ngIf="!resumeUploaded && !loading">
+      <label class="upload-label">
+        <i class="fas fa-upload"></i> Upload resume
+        <input type="file" (change)="onFileSelected($event)" accept=".pdf" hidden />
+      </label>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      <div class="spinner-border text-primary" role="status"></div>
+    </div>
+  </div>
+</div>

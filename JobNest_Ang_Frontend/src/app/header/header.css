@@ -1,0 +1,31 @@
+.bg-gradient-primary {
+  background: linear-gradient(90deg, #0d6efd, #0a58ca);
+}
+
+.navbar-nav .nav-link {
+  color: #ffffffcc;
+  transition: color 0.3s;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffffff;
+}
+
+.navbar-brand {
+  color: #fff !important;
+}
+
+.profile-avatar img {
+  border: 2px solid #fff;
+  transition: transform 0.3s;
+}
+
+.profile-avatar img:hover {
+  transform: scale(1.1);
+}
+
+.username {
+  color: #ffffff;
+  margin: 0 5px;
+}

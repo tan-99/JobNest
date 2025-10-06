@@ -1,0 +1,343 @@
+/* === Search Bar Container === */
+/* Placeholder text color for select */
+.search-container select:invalid {
+  color: #999; /* Light gray for placeholder */
+}
+
+/* Normal selected text color */
+.search-container select {
+  color: #333; /* Dark text */
+}
+
+/* On focus or valid selection */
+.search-container select:focus,
+.search-container select:not(:invalid) {
+  color: #222;
+}
+
+/* Button alignment */
+.search-container .apply-btn {
+  align-self: stretch;
+  margin-left: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #007bff;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.3s ease;
+}
+
+.search-container .apply-btn:hover {
+  background-color: #0056b3;
+}
+
+
+
+.search-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 1200px;
+  margin: 0 auto 1.5rem auto;
+  flex-wrap: nowrap; /* keep inputs and button in one line */
+
+}
+
+/* Placeholder color for input */
+.search-container input[type="text"]::placeholder {
+  color: #aaa;
+}
+
+/* Placeholder color for invalid select */
+.search-container select:invalid {
+  color: #aaa;
+}
+
+/* Input and Select base styles */
+.search-container input[type="text"],
+.search-container select {
+  border: none;
+  outline: none;
+  background: transparent; /* transparent because wrapper has bg */
+  font-size: 14px;
+  color: #222;
+  flex: 1;
+  padding: 6px 0;
+  font-family: inherit;
+  -webkit-appearance: none; /* remove default arrow in some browsers */
+  -moz-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* === Input and Dropdown Wrappers === */
+.search-input-wrapper,
+.dropdown-wrapper {
+  display: flex;
+  align-items: center;
+  background: #f3f3f3; /* soft grey background */
+  padding: 10px 14px;
+  border-radius: 8px; /* Rounded rectangle */
+  min-width: 200px;
+  height: 44px;
+  flex: 1;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Icon styling */
+.search-input-wrapper mat-icon {
+  margin-right: 6px;
+  color: #777;
+  font-size: 20px;
+}
+
+/* Extra margin on wrapper */
+.search-input-wrapper {
+  margin-right: 6px;
+  color: #777;
+  font-size: 20px;
+}
+
+/* Placeholder text color */
+.search-container input::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+/* Select inside dropdown-wrapper */
+.dropdown-wrapper select {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+  padding: 0;
+  font-family: inherit;
+}
+
+/* Add a down arrow icon to select (optional enhancement) */
+.dropdown-wrapper::after {
+  content: "▼";
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: #777;
+  font-size: 12px;
+}
+
+/* === Search Button (Styled like Apply Now) === */
+.search-container .apply-btn {
+  background-color: #007bff;
+  color: white;
+  font-weight: 400;
+  padding: 0 20px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  flex-shrink: 0; /* prevents button shrinking */
+  /* pushes button to right */
+  min-width: 110px;
+  transition: background-color 0.3s ease;
+}
+
+.search-container .apply-btn:hover {
+  background-color: #0056b3;
+}
+
+/* === Jobs List Loader === */
+.loader-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* === Jobs Layout === */
+.jobs-container {
+  display: flex;
+  flex-direction: row;
+  height: calc(100vh - 160px); /* Adjust based on header height */
+  gap: 1rem;
+  padding: 0 2rem;
+}
+
+.job-list {
+  width: 40%;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+  padding-right: 1rem;
+}
+
+.job-detail {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #fafafa;
+  border-radius: 8px;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.03);
+}
+
+/* === Job Card === */
+.job-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: border 0.3s ease;
+  background-color: #fff;
+  font-weight: normal;
+  color: #000000;
+  position: relative;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.04);
+}
+
+.job-card:hover {
+  border-color: #2563eb;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.job-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.company, .location {
+  font-size: 0.95rem;
+  color: #151414;
+  display: flex;
+  align-items: center;
+  margin: 2px 0;
+  gap: 4px;
+}
+
+.date {
+  font-size: 0.8rem;
+  color: #777;
+  font-style: italic;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+  gap: 8px;
+}
+
+mat-chip {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Primary Chip (e.g. for Levels) */
+mat-chip[color="primary"] {
+  background-color: #d4f0f0 !important;
+  color: white !important;
+}
+
+/* Accent Chip (e.g. for Categories) */
+mat-chip[color="accent"] {
+  background-color: #edd0f0 !important;
+  color: white !important;
+}
+
+
+/* === Apply Button in Job Card === */
+.apply-btn {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 1rem;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 400;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.apply-btn:hover {
+  background-color: #0056b3;
+}
+
+/* === No Results === */
+.no-results {
+  width: 100%;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #888;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* === Placeholder When No Input === */
+.search-placeholder {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* === Responsive Styling === */
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .search-input-wrapper,
+  .dropdown-wrapper,
+  .search-container button {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .job-list {
+    padding: 1rem;
+  }
+}
+
+.paginator-fixed {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white; /* or match your theme */
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+}

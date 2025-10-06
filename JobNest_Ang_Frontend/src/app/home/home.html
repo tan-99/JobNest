@@ -1,0 +1,87 @@
+<header class="hero-banner text-black d-flex align-items-center">
+  <div class="container">    
+    <h1 class="container-t fw-bold fs-1">Find Your Next Opportunity</h1>
+    <p class="lead fs-5">Discover jobs from top companies tailored just for you.</p>
+    <div class="explore-btn-wrapper">
+  <a routerLink="/jobs" class="btn btn-primary btn-lg mt-3">Explore Jobs</a>
+</div>
+  </div>
+</header> 
+<div *ngIf="loggedIn">
+  <app-chatbot></app-chatbot>
+</div>
+
+
+<section class="py-5 bg-white">
+  <div class="container">
+    <h2 class="text-center mb-4">Recommended Jobs</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let job of recommendedJobs">
+        <div class="card h-100 shadow-sm text-center"> 
+          <div class="card-body">
+            <h5 class="card-title">{{ job.name }}</h5>
+            <p class="card-text">
+              Company: {{ job.company?.name || 'N/A' }}<br>
+              Location: {{ job.locations[0]?.name || 'N/A' }}<br>
+              Category: {{ job.categories[0]?.name || 'N/A' }}
+            </p>
+              <div class="apply-btn-wrapper">
+              <a routerLink="/jobs" class="btn btn-primary btn-lg">
+               Apply now
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer bg-dark text-light pt-5 pb-4">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-md-3 mb-4">
+        <h5 class="mb-3">JobNest</h5>
+        <p>Your gateway to the best job opportunities. Connecting talented professionals with top companies.</p>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6 class="mb-3">Job Categories</h6>
+        <ul class="list-unstyled">
+          <li><a href="/jobs" class="footer-link">Engineering</a></li>
+          <li><a href="/jobs" class="footer-link">Design</a></li>
+          <li><a href="/jobs" class="footer-link">Marketing</a></li>
+          <li><a href="/jobs" class="footer-link">Finance</a></li>
+          <li><a href="/jobs" class="footer-link">Customer Service</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6 class="mb-3">Contact Us</h6>
+        <ul class="list-unstyled">
+          <li>Email<a href="support@jobnest.com" class="footer-link">support@jobnest.com</a></li>
+          <li>Phone number<a href="+91 02028873321" class="footer-link">+91 02028873321</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h6 class="mb-3">Connect with Us</h6>
+        <div class="social-icons">
+          <a href="#" class="footer-social"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="footer-social"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="bg-secondary" />
+
+    <div class="text-center small">
+      &copy; 2025 JobNest. All rights reserved.
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,87 @@
+.card {
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.hero-banner {
+  min-height: 70vh;
+  padding: 40px;
+  background-color: white; /* or use an image */
+  display: flex;
+  align-items: center;
+  
+}
+
+.container-t{
+  margin-left: 40%;
+  font-weight: bolder;
+}
+.lead{
+  margin-left: 40%;
+  font-weight: 500;
+}
+
+.footer {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #222;
+  color: #ccc;
+  padding-top: 2rem !important;  /* Reduce top padding */
+  padding-bottom: 1.5rem !important;  /* Reduce bottom padding */
+}
+
+.footer h5, .footer h6 {
+  color: #fff;
+  font-weight: 600;
+}
+
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #0d6efd; /* Bootstrap primary blue */
+  text-decoration: underline;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin-right: 15px;
+  color: #ccc;
+  font-size: 18px;
+  transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+  color: #0d6efd;
+}
+
+/* Horizontal line */
+hr.bg-secondary {
+  border-color: #444;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+
+
+/* Wrapper for top explore button - align right */
+.explore-btn-wrapper {
+  display: flex;
+  margin-left: 40%;
+  margin-top: 1rem; /* optional spacing */
+}
+
+/* Wrapper for card apply buttons - center align */
+.apply-btn-wrapper {
+  display: flex;
+  justify-content: center; /* center align */
+  margin-top: 1rem;/* optional spacing */
+}
+

@@ -1,0 +1,67 @@
+<div class="signup-banner-container">
+  <img src="https://aarviencon.com/storage/app/media/aarvi_home_banner_desktop.jpg" alt="Login Image" class="banner-image" />
+
+  <mat-card class="signup-card">
+    <h2 class="signup-title">Create Your Account</h2>
+
+<form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Full Name</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput formControlName="fullName" placeholder="John Doe">
+        <mat-error *ngIf="f['fullName'].touched && f['fullName'].errors?.['required']">
+          Name is required.
+        </mat-error>
+        <mat-error *ngIf="f['fullName'].errors?.['minlength']">
+          Minimum 3 characters required.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email Address</mat-label>
+        <mat-icon matPrefix>mail</mat-icon>
+        <input matInput type="email" formControlName="email" placeholder="example@email.com">
+        <mat-error *ngIf="f['email'].touched && f['email'].errors?.['required']">
+          Email is required.
+        </mat-error>
+        <mat-error *ngIf="f['email'].errors?.['email']">
+          Enter a valid email address.
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput type="password" formControlName="password" placeholder="Create a password">
+        <mat-error *ngIf="f['password'].touched && f['password'].errors?.['required']">
+          Password is required.
+        </mat-error>
+        <mat-error *ngIf="f['password'].errors?.['minlength']">
+          Minimum 6 characters required.
+        </mat-error>
+      </mat-form-field>
+
+     <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Confirm Password</mat-label>
+    <mat-icon matPrefix>lock</mat-icon>
+    <input matInput type="password" formControlName="confirmPassword" placeholder="Confirm password">
+    <mat-error *ngIf="f['confirmPassword'].touched && f['confirmPassword'].errors?.['required']">
+      Please confirm your password.
+    </mat-error>
+    <!-- Display mismatch error when form has mismatch error and confirmPassword touched -->
+    <mat-error *ngIf="signUpForm.errors?.['mismatch'] && f['confirmPassword'].touched">
+      Passwords do not match.
+    </mat-error>
+  </mat-form-field>
+
+      <button mat-raised-button color="primary" class="signup-button" type="submit">
+    <mat-icon>person_add</mat-icon>&nbsp;Sign Up
+  </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a routerLink="/login">Login here</a>
+    </p>
+  </mat-card>
+</div>

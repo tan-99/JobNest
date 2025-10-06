@@ -1,0 +1,38 @@
+<div class="page-container">
+  <h1 class="bookmark-heading">Bookmarked Jobs</h1>
+
+  <div *ngIf="jobs.length === 0" class="no-jobs-message">
+    <div class="emoji">🔖</div>
+    <p class="no-jobs-text">You haven't bookmarked any jobs yet.</p>
+    <p class="no-jobs-subtext">Start exploring and bookmark the ones you like!</p>
+  </div>
+
+  <div class="grid-container">
+    <div class="job-card" *ngFor="let job of jobs">
+
+      <div class="card-header">
+        <h1 class="job-title" title="{{ job.name }}">{{ job.name }}</h1>
+        <button class="delete-btn" (click)="deleteBookmark(job.id)" title="Delete Bookmark">
+          <i class="fas fa-trash"></i>
+        </button>
+      </div>
+
+      <div class="card-content">
+        <p class="company">
+          <mat-icon inline style="vertical-align: middle;">business</mat-icon>
+          {{ job.companyName || 'N/A' }}
+        </p>
+        <p class="date">
+          <mat-icon inline style="vertical-align: middle;">calendar_today</mat-icon>
+          Posted: <span style="color: black; font-weight: 500;">{{ job.publicationDate | date:'mediumDate' }}</span>
+        </p>
+      </div>
+
+      <div class="card-footer">
+        <button mat-stroked-button color="primary" class="apply-btn" (click)="openJobLink(job.landingPage)">
+          Apply Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
